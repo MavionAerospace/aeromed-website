@@ -1,0 +1,592 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --aeromed-ivory: #f5f4f0;
+  --aeromed-ink: #141719;
+  --aeromed-copper: #d8a36f;
+  --aeromed-muted: #66706d;
+}
+
+/* =========================
+   SHARED DESIGN RULES (matches Home)
+========================= */
+.aeromed-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .aeromed-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* =========================
+   BASE PAGE & HERO
+========================= */
+.solutions-page {
+  background: var(--aeromed-ivory);
+  color: var(--aeromed-ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  overflow: hidden;
+  margin-top: -100px;
+}
+
+.solutions-page * {
+  box-sizing: border-box;
+}
+
+.solutions-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.solutions-hero-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("/solutions-hero.png");
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  padding-top: 180px;
+  padding-bottom: 96px;
+}
+
+.solutions-content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.solutions-hero-copy {
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+.solutions-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  color: var(--aeromed-ink);
+}
+
+.eyebrow-line,
+.eyebrow-line-right {
+  display: inline-block;
+  height: 1px;
+  background: var(--aeromed-copper);
+}
+
+.eyebrow-line { width: 20px; }
+.eyebrow-line-right { width: 30px; }
+
+.solutions-hero-copy h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(48px, 6vw, 72px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 0 0 24px;
+}
+
+.solutions-hero-description {
+  max-width: 465px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--aeromed-muted);
+  margin: 0 0 24px;
+}
+
+.solutions-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--aeromed-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s ease, gap 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.solutions-text-link:hover {
+  opacity: 0.8;
+  gap: 17px;
+  color: var(--aeromed-copper);
+  border-color: var(--aeromed-copper);
+}
+
+.solutions-text-link span { font-size: 16px; }
+
+/* =========================
+   HERO SOLUTION CARDS
+========================= */
+.solutions-cards-section {
+  margin-top: auto;
+}
+
+.solutions-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.solutions-card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.solutions-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.solutions-card:hover .solutions-card-bg {
+  transform: scale(1.05);
+}
+
+.solutions-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.solutions-card-number {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--aeromed-copper);
+  margin-bottom: auto;
+}
+
+.solutions-card h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  color: var(--aeromed-ink);
+}
+
+.solutions-card-description {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+  color: var(--aeromed-muted);
+  max-width: 90%;
+}
+
+.solutions-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+}
+
+.solutions-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(20, 23, 25, 0.2);
+  border-radius: 50%;
+  color: var(--aeromed-ink);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.solutions-card:hover .solutions-card-arrow {
+  transform: translateX(4px);
+  border-color: var(--aeromed-copper);
+  background: rgba(216, 163, 111, 0.12);
+}
+
+/* =====================================================
+   AEROMED ADVANTAGE — 3D TILT & GLASS
+===================================================== */
+.solutions-advantage {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0;
+  background: #f8f9fb;
+}
+
+.advantage-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.advantage-bg-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+}
+
+.advantage-orbit {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  top: -150px;
+  right: 50px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.8);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.solutions-advantage-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.solutions-advantage-intro {
+  max-width: 520px;
+}
+
+.solutions-advantage-intro .solutions-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #1e293b;
+  margin-bottom: 24px;
+}
+
+.solutions-advantage-intro .eyebrow-line {
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: #ff7a00;
+}
+
+.solutions-advantage-intro h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(32px, 3.5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+.advantage-highlight {
+  color: #ff7a00;
+  font-weight: 600;
+}
+
+.advantage-description {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #475569;
+  margin-bottom: 32px;
+}
+
+.solutions-advantage-intro .solutions-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ff7a00;
+  transition: all 0.3s ease;
+}
+
+.solutions-advantage-intro .solutions-text-link span {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.solutions-advantage-intro .solutions-text-link:hover span {
+  transform: translateX(5px);
+}
+
+.solutions-advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transform: rotateY(-12deg) rotateX(6deg) scale(0.98);
+  transform-origin: right center;
+}
+
+.solutions-advantage-item {
+  position: relative;
+  padding: 35px 30px;
+  border-radius: 16px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.solutions-advantage-item:hover {
+  transform: translateZ(20px) translateY(-5px);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.solutions-advantage-item::before {
+  content: "";
+  position: absolute;
+  top: 35px;
+  left: 0;
+  width: 4px;
+  height: 60px;
+  background: #ff7a00;
+  border-radius: 0 4px 4px 0;
+}
+
+.solutions-advantage-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1e293b;
+  margin-bottom: auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.solutions-advantage-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.5;
+}
+
+.advantage-card-content {
+  margin-top: 40px;
+}
+
+.solutions-advantage-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+
+.solutions-advantage-item p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #334155;
+  margin: 0;
+}
+
+.advantage-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.footer-line {
+  width: 35px;
+  height: 2px;
+  background: #ff7a00;
+}
+
+.advantage-card-plus {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+/* =========================
+   CONNECTED HEALTHCARE NETWORK (CTA)
+========================= */
+.healthcare-network-banner {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 96px 0;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.5) 45%, transparent 75%),
+    url("/somed.png");
+  background-size: cover;
+  background-position: center right;
+}
+
+.healthcare-network-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.healthcare-network-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  width: 100%;
+}
+
+.network-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 24px;
+}
+
+.network-eyebrow .eyebrow-line {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  background: #f47b20;
+}
+
+.healthcare-network-copy h2 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 32px;
+}
+
+.highlight-text {
+  color: #f47b20;
+}
+
+.network-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #f47b20;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 40px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.network-button:hover {
+  background-color: #d96615;
+  transform: translateY(-2px);
+}
+
+.network-button span {
+  font-size: 16px;
+}
+
+/* =====================================================
+   RESPONSIVE — unified breakpoints
+===================================================== */
+@media (max-width: 1100px) {
+  .solutions-advantage-inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .solutions-advantage-intro {
+    max-width: 100%;
+  }
+
+  .solutions-advantage-grid {
+    transform: none;
+    perspective: none;
+  }
+
+  .solutions-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .healthcare-network-banner {
+    align-items: flex-start;
+    min-height: auto;
+    background-image:
+      linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%),
+      url("/somed.png");
+  }
+
+  .healthcare-network-copy {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .solutions-hero-container {
+    padding-top: 140px;
+    padding-bottom: 64px;
+  }
+
+  .solutions-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solutions-advantage,
+  .healthcare-network-banner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .solutions-advantage-grid {
+    grid-template-columns: 1fr;
+  }
+}
