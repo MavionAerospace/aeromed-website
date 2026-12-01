@@ -76,12 +76,12 @@
 ========================================= */
 .network-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   align-items: center;
   background-color: #ffffff;
   overflow: hidden;
-  padding: 96px 0;
+  padding: 40px 0 96px;
 }
 
 .network-hero-bg {
