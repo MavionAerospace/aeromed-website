@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -14,56 +14,290 @@ const navItems = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < 1150); 
+      if (window.innerWidth >= 1150) setIsOpen(false); 
+    };
+    
+    checkScreenSize(); 
+    window.addEventListener("resize", checkScreenSize);
+    return () => window.removeEventListener("resize", checkScreenSize);
+  }, []);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <header className="site-header transparent-header">
-      {/* Logo Image */}
-      <Link className="brand" href="/" aria-label="AeroMed home">
-        <Image
-          src="/logo1.png"
-          alt="AeroMed Logo"
-          width={180}
-          height={50}
-          priority
-          className="brand-logo"
-        />
-      </Link>
+    <>
+      <style jsx>{`
+        /* --- BASE DESKTOP STYLES --- */
+        .site-header {
+          min-height: 100px;
+          padding: 20px 4%; 
+          display: flex;
+          align-items: center;
+          justify-content: space-between; /* Pushes Logo left, Button right */
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          z-index: 10; 
+          background: transparent; 
+        }
 
-      {/* Hamburger Button (Visible only on Mobile) */}
-      <button
-        className={`menu-toggle ${isOpen ? "is-active" : ""}`}
-        onClick={toggleMenu}
-        aria-label="Toggle navigation"
-      >
-        <span className="bar"></span>
-        <span className="bar"></span>
-        <span className="bar"></span>
-      </button>
+        .brand {
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          /* Ensures the logo stays left */
+        }
 
-      {/* Navigation Wrapper */}
-      <div className={`nav-wrapper ${isOpen ? "open" : ""}`}>
-        <nav className="main-nav" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setIsOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        .brand-logo {
+          width: 160px; 
+          height: 75px;
+          object-fit: contain;
+        }
 
-        <Link
-          className="header-contact"
-          href="/partners"
-          onClick={() => setIsOpen(false)}
-        >
-          Partner With Us <span>↗</span>
+        /* --- NEW CENTERED NAVIGATION --- */
+        .main-nav {
+          display: flex;
+          align-items: center;
+          gap: 32px; /* Spacing between links */
+          position: absolute; /* Takes it out of flex flow */
+          left: 50%;
+          transform: translateX(-50%); /* Perfectly centers it */
+        }
+
+        .main-nav a,
+        .header-contact {
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.09em;
+          white-space: nowrap;
+        }
+
+        .main-nav a {
+          position: relative;
+          padding: 10px 0;
+          color: var(--charcoal); 
+          font-weight: 600; 
+          transition: color 0.2s ease;
+          text-decoration: none;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+          color: var(--charcoal);
+        }
+
+        .main-nav a.active::after {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 22px;
+          height: 2px;
+          background: var(--copper);
+        }
+
+        .header-contact {
+          color: var(--charcoal);
+          border-left: 1px solid var(--copper);
+          padding: 8px 0 8px 18px;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+        }
+
+        .header-contact span {
+          color: var(--copper);
+          margin-left: 5px;
+        }
+
+        /* --- TABLET / SMALL LAPTOP (Slight scaling to prevent overlap) --- */
+        @media (max-width: 1300px) {
+          .main-nav {
+            gap: 20px;
+          }
+          .brand-logo {
+            width: 140px;
+            height: 65px;
+          }
+          .main-nav a, .header-contact {
+            font-size: 10px;
+          }
+        }
+
+        /* --- MOBILE & TABLET STYLES (Activates below 1150px) --- */
+        @media (max-width: 1150px) {
+          .site-header {
+            min-height: 80px;
+            padding: 16px 5%;
+          }
+
+          .brand-logo {
+            width: 130px;
+            height: 55px;
+          }
+
+          /* Hamburger Button */
+          .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 100;
+          }
+
+          .menu-toggle .bar {
+            width: 100%;
+            height: 2px;
+            background-color: var(--charcoal);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+          }
+
+          .menu-toggle.is-active .bar:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+          }
+          .menu-toggle.is-active .bar:nth-child(2) {
+            opacity: 0;
+          }
+          .menu-toggle.is-active .bar:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+          }
+
+          /* Mobile Dropdown */
+          .mobile-nav-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #f4efe9; 
+            padding: 24px 5% 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            z-index: 90;
+          }
+
+          .mobile-nav-wrapper.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+          }
+
+          /* Reset the centered absolute positioning for mobile */
+          .main-nav {
+            position: static; 
+            transform: none;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            gap: 0;
+          }
+
+          .main-nav a {
+            font-size: 12px;
+            padding: 14px 0;
+            width: 100%;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+          }
+
+          .main-nav a.active::after {
+            bottom: 10px;
+          }
+
+          .header-contact {
+            border-left: none;
+            border-top: 1px solid var(--copper);
+            padding: 16px 0 0;
+            width: 100%;
+            font-size: 12px;
+            justify-content: flex-start;
+          }
+        }
+      `}</style>
+
+      <header className="site-header transparent-header">
+        {/* Logo (Left) */}
+        <Link className="brand" href="/" aria-label="AeroMed home">
+          <Image
+            src="/logo1.png"
+            alt="AeroMed Logo"
+            width={180}
+            height={50}
+            priority
+            className="brand-logo"
+          />
         </Link>
-      </div>
-    </header>
+
+        {/* Desktop View */}
+        {!isMobile && (
+          <>
+            {/* Nav Links (Center) */}
+            <nav className="main-nav" aria-label="Main navigation">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            {/* Contact Button (Right) */}
+            <Link className="header-contact" href="/partners">
+              Partner With Us <span>↗</span>
+            </Link>
+          </>
+        )}
+
+        {/* Mobile View */}
+        {isMobile && (
+          <>
+            <button
+              className={`menu-toggle ${isOpen ? "is-active" : ""}`}
+              onClick={toggleMenu}
+              aria-label="Toggle navigation"
+            >
+              <span className="bar"></span>
+              <span className="bar"></span>
+              <span className="bar"></span>
+            </button>
+
+            <div className={`mobile-nav-wrapper ${isOpen ? "open" : ""}`}>
+              <nav className="main-nav" aria-label="Mobile navigation">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+              <Link
+                className="header-contact"
+                href="/partners"
+                onClick={() => setIsOpen(false)}
+              >
+                Partner With Us <span>↗</span>
+              </Link>
+            </div>
+          </>
+        )}
+      </header>
+    </>
   );
 }
