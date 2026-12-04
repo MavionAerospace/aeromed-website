@@ -15,8 +15,13 @@ const navItems = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  
+  // New states for the scroll effect
+  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    // 1. Screen size checker
     const checkScreenSize = () => {
       setIsMobile(window.innerWidth < 1150); 
       if (window.innerWidth >= 1150) setIsOpen(false); 
@@ -24,7 +29,48 @@ export default function Navbar() {
     
     checkScreenSize(); 
     window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
+
+    // 2. Scroll listener logic
+    let lastScrollY = window.scrollY;
+    let scrollTimeout;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // If we are at the very top, always show and remove background
+      if (currentScrollY <= 10) {
+        setIsVisible(true);
+        setIsScrolled(false);
+      } else {
+        // User is scrolling down
+        if (currentScrollY > lastScrollY) {
+          setIsVisible(false);
+        } 
+        // User is scrolling up
+        else {
+          setIsVisible(true);
+        }
+        // Add solid background once they scroll past the top
+        setIsScrolled(true);
+      }
+
+      // 3. Stopped scrolling logic
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        setIsVisible(true);
+      }, 1500); // 1500ms = 1.5 seconds after stopping
+
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    // Cleanup listeners on unmount
+    return () => {
+      window.removeEventListener("resize", checkScreenSize);
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(scrollTimeout);
+    };
   }, []);
 
   const toggleMenu = () => setIsOpen(!isOpen);
@@ -39,18 +85,33 @@ export default function Navbar() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          position: absolute;
+          
+          /* FIXED POSITIONING */
+          position: fixed; 
           top: 0;
           left: 0;
           width: 100%;
-          z-index: 9999; /* CRITICAL FIX: Forces navbar above all page content */
+          z-index: 9999; 
+          
+          /* Background transitions */
           background: transparent; 
-          transition: background 0.3s ease;
+          transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
         }
 
-        /* CRITICAL FIX: Solid background when mobile menu is open */
+        /* Solid background when scrolled down */
+        .site-header.scrolled {
+          background: #f4efe9; 
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Solid background when mobile menu is open */
         .site-header.mobile-open {
           background: #f4efe9 !important; 
+        }
+
+        /* Hide/Show Navbar based on scroll */
+        .site-header.hidden {
+          transform: translateY(-100%);
         }
 
         .brand {
@@ -145,7 +206,7 @@ export default function Navbar() {
             border: none;
             padding: 0;
             cursor: pointer;
-            z-index: 10000; /* Keeps the X above the dropdown */
+            z-index: 10000; 
           }
 
           .menu-toggle .bar {
@@ -202,7 +263,7 @@ export default function Navbar() {
             padding: 14px 0;
             width: 100%;
             border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            color: #111; /* Force dark text on mobile menu */
+            color: #111;
           }
 
           .main-nav a.active::after {
@@ -216,13 +277,18 @@ export default function Navbar() {
             width: 100%;
             font-size: 12px;
             justify-content: flex-start;
-            color: #111; /* Force dark text on mobile menu */
+            color: #111;
           }
         }
       `}</style>
 
-      {/* Add 'mobile-open' class if isOpen is true */}
-      <header className={`site-header transparent-header ${isOpen ? "mobile-open" : ""}`}>
+      <header 
+        className={`site-header transparent-header 
+          ${isOpen ? "mobile-open" : ""} 
+          ${isScrolled ? "scrolled" : ""} 
+          ${!isVisible && !isOpen ? "hidden" : ""}
+        `}
+      >
         <Link className="brand" href="/" aria-label="AeroMed home">
           <Image
             src="/logo1.png"
