@@ -33,6 +33,13 @@ a {
 /* ============================================
    HEADER / NAVBAR
    ============================================ */
+
+
+/* =========================================================
+   MOBILE NAVIGATION — appended, does not affect desktop
+   ========================================================= */
+
+
 /* Hide hamburger on desktop */
 .menu-toggle {
   display: none;
@@ -140,6 +147,12 @@ a {
     font-size: 12px;
   }
 }
+
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
 /* ============================================
    FOOTER
    ============================================ */
@@ -586,7 +599,7 @@ a {
   align-items: center;
   overflow: hidden;
   background-color: var(--ivory);
-  background-image: url('/aeromed-hero.png');
+  background-image: url('/aeromed-hero1.png');
   background-size: cover;
   background-position: 75% center;
   z-index: 1;
