@@ -126,7 +126,7 @@ export default function TechnologyPage() {
         </div>
       </nav>
 
-      {/* TECHNOLOGY CARDS (ACCORDION CAROUSEL) */}
+      {/* TECHNOLOGY CARDS */}
       <section id="technology-areas" className="technology-areas-section">
         <div className="aeromed-container">
           <div className="technology-section-heading">
@@ -224,7 +224,7 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      {/* PROCESS SECTION (Dark Theme) */}
+      {/* PROCESS SECTION */}
       <section id="our-process" className="technology-process-dark">
         <div className="technology-process-image">
           <img src="/doctor.jpg" alt="Medical professional working in a lab" />
