@@ -30,7 +30,7 @@
 .technology-page * { box-sizing: border-box; }
 .technology-page a { text-decoration: none; color: inherit; }
 
-/* Base Eyebrow — matches Home spec */
+/* Base Eyebrow */
 .technology-eyebrow,
 .technology-eyebrow-dark {
   display: flex;
@@ -53,7 +53,7 @@
   background: #f47b20;
 }
 
-/* Buttons — unified with Home */
+/* Buttons */
 .button-dark {
   display: inline-flex;
   align-items: center;
@@ -73,9 +73,7 @@
   transform: translateY(-2px);
 }
 
-.button-dark span {
-  color:#ffffff;
-}
+.button-dark span { color:#ffffff; }
 
 /* =========================================
    HERO SECTION
@@ -117,9 +115,7 @@
   z-index: 1;
 }
 
-.technology-hero-content {
-  max-width: 640px;
-}
+.technology-hero-content { max-width: 640px; }
 
 .technology-hero-content h1 {
   font-family: 'Manrope', sans-serif;
@@ -131,9 +127,7 @@
   color: #0f172a;
 }
 
-.technology-hero-content h1 span {
-  color: #f47b20;
-}
+.technology-hero-content h1 span { color: #f47b20; }
 
 .technology-hero-description {
   font-size: 16px;
@@ -222,7 +216,6 @@
   margin: 0 0 40px;
 }
 
-/* Navigation Controls */
 .tech-nav-controls {
   display: flex;
   align-items: center;
@@ -278,7 +271,6 @@
   transition: width 0.4s ease;
 }
 
-/* --- CAROUSEL LAYOUT & ANIMATION --- */
 .tech-editorial-grid {
   display: flex;
   height: 550px;
@@ -424,9 +416,7 @@
   transform: scale(0.8);
   transition: all 0.4s ease;
 }
-.tech-editorial-arrow:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
+.tech-editorial-arrow:hover { background: rgba(255, 255, 255, 0.2); }
 
 .tech-editorial-card.is-active .tech-editorial-category {
   writing-mode: horizontal-tb;
@@ -445,7 +435,7 @@
 }
 
 /* =========================================
-   PROCESS SECTION (DARK) — full-bleed bg, contained content
+   PROCESS SECTION (DARK)
 ========================================= */
 .technology-process-dark {
   display: grid;
@@ -522,6 +512,7 @@
   padding-right: 15px;
   align-self: flex-start;
   margin-bottom: 24px;
+  z-index: 2;
 }
 
 .process-circle {
@@ -631,7 +622,7 @@
 .vision-button span { font-size: 16px; }
 
 /* =========================================
-   RESPONSIVE — unified breakpoints
+   RESPONSIVE 
 ========================================= */
 @media (max-width: 1100px) {
   .technology-section-heading {
@@ -643,9 +634,7 @@
   .tech-editorial-grid { height: 450px; }
   .tech-editorial-card.is-active { width: 350px; }
 
-  .technology-process-content {
-    padding: 96px 40px;
-  }
+  .technology-process-content { padding: 96px 40px; }
 }
 
 @media (max-width: 900px) {
@@ -656,46 +645,85 @@
   .technology-process-dark { grid-template-columns: 1fr; }
   .technology-process-image { min-height: 300px; }
   .technology-process-content { padding: 64px 24px; }
-  .technology-process-steps { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
-  .technology-process-steps::before { display: none; }
 
-  .technology-vision-inner {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  /* --- VERTICAL TIMELINE FIX FOR PROCESS STEPS --- */
+  .technology-process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Remove gap so the line connects smoothly */
+    padding-left: 10px; /* Slight indent */
   }
-  .vision-divider {
-    width: 100%;
-    height: 1px;
-    min-height: auto;
-    margin: 10px 0;
-  }
-  .vision-cta-right { padding-left: 0; }
 
+  /* Hide the horizontal line */
+  .technology-process-steps::before {
+    display: none;
+  }
+
+  .technology-process-step {
+    position: relative;
+    padding-left: 40px; /* Space for the circle */
+    padding-bottom: 40px; /* Space between steps */
+  }
+
+  /* Create the vertical line connecting the steps */
+  .technology-process-step::before {
+    content: "";
+    position: absolute;
+    left: 9px; /* Center the line under the circle */
+    top: 20px; /* Start below the circle */
+    bottom: 0;
+    width: 2px;
+    background: #334155;
+    z-index: 0;
+  }
+
+  /* Remove the line from the very last step */
+  .technology-process-step:last-child {
+    padding-bottom: 0;
+  }
+  .technology-process-step:last-child::before {
+    display: none;
+  }
+
+  /* Re-position the circle wrapper */
+  .process-circle-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin-bottom: 0;
+    padding-right: 0;
+    background: transparent;
+    z-index: 2;
+  }
+
+  /* Ensure the circle background matches the dark section to hide the line */
+  .process-circle {
+    border: 4px solid #1e293b;
+    background: #f47b20;
+  }
+  
+  .process-number {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  
+  .process-title {
+    font-size: 18px;
+  }
+
+  /* Cards layout for mobile */
   .tech-editorial-grid {
     flex-direction: column;
     height: auto;
     gap: 12px;
   }
-
   .tech-editorial-card,
   .tech-editorial-card.is-active {
     width: 100%;
     height: 80px;
     transition: height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
   }
-
-  .tech-editorial-card.is-active {
-    height: 400px;
-  }
-
-  .tech-editorial-card.is-active .tech-content-bottom {
-    display: block;
-  }
-
-  .tech-editorial-card.is-active .tech-editorial-category {
-    writing-mode: horizontal-tb;
-    transform: none;
-  }
+  .tech-editorial-card.is-active { height: 400px; }
 
   .tech-content-top {
     flex-direction: row;
@@ -712,9 +740,20 @@
     height: 100%;
     justify-content: center;
   }
-  .tech-editorial-card:not(.is-active) .tech-editorial-category {
-    display: none;
+  .tech-editorial-card:not(.is-active) .tech-editorial-category { display: none; }
+
+  /* Vision CTA */
+  .technology-vision-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
+  .vision-divider {
+    width: 100%;
+    height: 1px;
+    min-height: auto;
+    margin: 10px 0;
+  }
+  .vision-cta-right { padding-left: 0; }
 }
 
 @media (max-width: 768px) {
@@ -734,7 +773,7 @@
 }
 
 @media (max-width: 600px) {
-  .technology-process-steps { grid-template-columns: 1fr; gap: 32px; }
+  /* We don't need the 1fr grid rule here anymore since we are using flex-column above */
   .technology-hero-actions { flex-direction: column; align-items: flex-start; }
   .technology-stage-note { border-left: none; padding-left: 0; margin-top: 10px; }
 }
