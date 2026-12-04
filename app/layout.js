@@ -7,7 +7,7 @@ export const metadata = {
   description:
     "A smarter approach to moving essential medical supplies through connected aerial logistics. A concept-stage initiative by Mavion Aerospace.",
     verification: {
-    google: "cW5-Bzx5IuPyYHRH5zHe6rXl4TQJ2j4-FSHHollCGzY",
+    google: "2hQnqPLMtLJMbsDuEtlafiBst_EBVP5lBkYjp4t5TL4",
   },
 };
 
