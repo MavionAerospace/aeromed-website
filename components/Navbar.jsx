@@ -16,12 +16,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   
-  // New states for the scroll effect
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    // 1. Screen size checker
     const checkScreenSize = () => {
       setIsMobile(window.innerWidth < 1150); 
       if (window.innerWidth >= 1150) setIsOpen(false); 
@@ -30,42 +28,35 @@ export default function Navbar() {
     checkScreenSize(); 
     window.addEventListener("resize", checkScreenSize);
 
-    // 2. Scroll listener logic
     let lastScrollY = window.scrollY;
     let scrollTimeout;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // If we are at the very top, always show and remove background
       if (currentScrollY <= 10) {
         setIsVisible(true);
         setIsScrolled(false);
       } else {
-        // User is scrolling down
         if (currentScrollY > lastScrollY) {
-          setIsVisible(false);
-        } 
-        // User is scrolling up
-        else {
-          setIsVisible(true);
+          setIsVisible(false); // Scrolling down -> hide
+        } else {
+          setIsVisible(true); // Scrolling up -> show
         }
-        // Add solid background once they scroll past the top
         setIsScrolled(true);
       }
 
-      // 3. Stopped scrolling logic
+      // If they stop scrolling, show the navbar again after 1.5s
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
         setIsVisible(true);
-      }, 1500); // 1500ms = 1.5 seconds after stopping
+      }, 1500); 
 
       lastScrollY = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Cleanup listeners on unmount
     return () => {
       window.removeEventListener("resize", checkScreenSize);
       window.removeEventListener("scroll", handleScroll);
@@ -86,30 +77,25 @@ export default function Navbar() {
           align-items: center;
           justify-content: space-between;
           
-          /* FIXED POSITIONING */
           position: fixed; 
           top: 0;
           left: 0;
           width: 100%;
           z-index: 9999; 
           
-          /* Background transitions */
           background: transparent; 
           transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
         }
 
-        /* Solid background when scrolled down */
         .site-header.scrolled {
           background: #f4efe9; 
           box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         }
 
-        /* Solid background when mobile menu is open */
         .site-header.mobile-open {
           background: #f4efe9 !important; 
         }
 
-        /* Hide/Show Navbar based on scroll */
         .site-header.hidden {
           transform: translateY(-100%);
         }
@@ -118,6 +104,7 @@ export default function Navbar() {
           flex-shrink: 0;
           display: flex;
           align-items: center;
+          z-index: 2; /* Keeps logo above everything */
         }
 
         .brand-logo {
@@ -126,16 +113,20 @@ export default function Navbar() {
           object-fit: contain;
         }
 
+        /* --- CENTERED DESKTOP NAVIGATION --- */
         .desktop-nav-group {
-          display: flex;
-          align-items: center;
-          gap: 20px;
+          display: contents; /* Allows the nav to be positioned directly in the header */
         }
 
         .main-nav {
           display: flex;
           align-items: center;
           gap: 24px;
+          
+          /* Mathematical Center Alignment */
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
         }
 
         .main-nav a,
@@ -155,11 +146,6 @@ export default function Navbar() {
           text-decoration: none;
         }
 
-        .main-nav a:hover,
-        .main-nav a.active {
-          color: var(--charcoal, #111);
-        }
-
         .main-nav a.active::after {
           content: "";
           position: absolute;
@@ -177,6 +163,8 @@ export default function Navbar() {
           text-decoration: none;
           display: flex;
           align-items: center;
+          margin-left: auto; /* Pushes button to the right */
+          z-index: 2;
         }
 
         .header-contact span {
@@ -252,6 +240,9 @@ export default function Navbar() {
           }
 
           .main-nav {
+            /* Reset absolute positioning for mobile */
+            position: static; 
+            transform: none;
             flex-direction: column;
             align-items: flex-start;
             width: 100%;
@@ -266,10 +257,6 @@ export default function Navbar() {
             color: #111;
           }
 
-          .main-nav a.active::after {
-            bottom: 10px;
-          }
-
           .header-contact {
             border-left: none;
             border-top: 1px solid var(--copper, #f47b20);
@@ -278,6 +265,7 @@ export default function Navbar() {
             font-size: 12px;
             justify-content: flex-start;
             color: #111;
+            margin-left: 0;
           }
         }
       `}</style>
