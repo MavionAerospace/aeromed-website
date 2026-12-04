@@ -1,114 +1,69 @@
-/* --- Base Styles (Desktop) --- */
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  position: relative;
-  z-index: 50;
-}
+"use client";
 
-.main-nav {
-  display: flex;
-  gap: 2rem;
-}
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
-.main-nav a {
-  text-decoration: none;
-  color: inherit;
-  font-weight: 500;
-  text-transform: uppercase;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-}
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Technology", href: "/technology" },
+  { label: "Healthcare Network", href: "/healthcare-network" },
+  { label: "About AeroMed", href: "/about" },
+];
 
-.header-contact {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: inherit;
-  font-weight: 600;
-}
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
 
-/* Hide hamburger on desktop */
-.menu-toggle {
-  display: none;
-}
+  const toggleMenu = () => setIsOpen(!isOpen);
 
-/* --- Mobile Styles (Screens smaller than 900px) --- */
-@media (max-width: 900px) {
-  .site-header {
-    padding: 1rem 1.5rem;
-  }
+  return (
+    <header className="site-header transparent-header">
+      {/* Logo Image */}
+      <Link className="brand" href="/" aria-label="AeroMed home">
+        <Image
+          src="/logo1.png"
+          alt="AeroMed Logo"
+          width={180}
+          height={50}
+          priority
+          className="brand-logo"
+        />
+      </Link>
 
-  /* Show Hamburger Button */
-  .menu-toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 30px;
-    height: 21px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 100;
-  }
+      {/* Hamburger Button (Visible only on Mobile) */}
+      <button
+        className={`menu-toggle ${isOpen ? "is-active" : ""}`}
+        onClick={toggleMenu}
+        aria-label="Toggle navigation"
+      >
+        <span className="bar"></span>
+        <span className="bar"></span>
+        <span className="bar"></span>
+      </button>
 
-  .menu-toggle .bar {
-    width: 100%;
-    height: 2px;
-    background-color: #000; /* Change to white if your background is dark */
-    transition: all 0.3s ease;
-  }
+      {/* Navigation Wrapper */}
+      <div className={`nav-wrapper ${isOpen ? "open" : ""}`}>
+        <nav className="main-nav" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setIsOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-  /* Hamburger Animation to 'X' */
-  .menu-toggle.is-active .bar:nth-child(1) {
-    transform: translateY(9px) rotate(45deg);
-  }
-  .menu-toggle.is-active .bar:nth-child(2) {
-    opacity: 0;
-  }
-  .menu-toggle.is-active .bar:nth-child(3) {
-    transform: translateY(-9px) rotate(-45deg);
-  }
-
-  /* Mobile Menu Container */
-  .nav-wrapper {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: #fff; /* Match your site background */
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
-    
-    /* Hidden by default */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition: all 0.3s ease-in-out;
-    z-index: 90;
-  }
-
-  /* Show Menu when open */
-  .nav-wrapper.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  /* Stack links vertically on mobile */
-  .main-nav {
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-
-  .main-nav a {
-    font-size: 1.1rem;
-  }
+        <Link
+          className="header-contact"
+          href="/partners"
+          onClick={() => setIsOpen(false)}
+        >
+          Partner With Us <span>↗</span>
+        </Link>
+      </div>
+    </header>
+  );
 }
