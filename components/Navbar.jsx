@@ -38,20 +38,25 @@ export default function Navbar() {
           padding: 20px 4%; 
           display: flex;
           align-items: center;
-          justify-content: space-between; /* Pushes Logo left, Button right */
+          justify-content: space-between;
           position: absolute;
           top: 0;
           left: 0;
           width: 100%;
-          z-index: 10; 
+          z-index: 9999; /* CRITICAL FIX: Forces navbar above all page content */
           background: transparent; 
+          transition: background 0.3s ease;
+        }
+
+        /* CRITICAL FIX: Solid background when mobile menu is open */
+        .site-header.mobile-open {
+          background: #f4efe9 !important; 
         }
 
         .brand {
           flex-shrink: 0;
           display: flex;
           align-items: center;
-          /* Ensures the logo stays left */
         }
 
         .brand-logo {
@@ -60,14 +65,16 @@ export default function Navbar() {
           object-fit: contain;
         }
 
-        /* --- NEW CENTERED NAVIGATION --- */
+        .desktop-nav-group {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+
         .main-nav {
           display: flex;
           align-items: center;
-          gap: 32px; /* Spacing between links */
-          position: absolute; /* Takes it out of flex flow */
-          left: 50%;
-          transform: translateX(-50%); /* Perfectly centers it */
+          gap: 24px;
         }
 
         .main-nav a,
@@ -81,7 +88,7 @@ export default function Navbar() {
         .main-nav a {
           position: relative;
           padding: 10px 0;
-          color: var(--charcoal); 
+          color: var(--charcoal, #111); 
           font-weight: 600; 
           transition: color 0.2s ease;
           text-decoration: none;
@@ -89,7 +96,7 @@ export default function Navbar() {
 
         .main-nav a:hover,
         .main-nav a.active {
-          color: var(--charcoal);
+          color: var(--charcoal, #111);
         }
 
         .main-nav a.active::after {
@@ -99,12 +106,12 @@ export default function Navbar() {
           left: 0;
           width: 22px;
           height: 2px;
-          background: var(--copper);
+          background: var(--copper, #f47b20);
         }
 
         .header-contact {
-          color: var(--charcoal);
-          border-left: 1px solid var(--copper);
+          color: var(--charcoal, #111);
+          border-left: 1px solid var(--copper, #f47b20);
           padding: 8px 0 8px 18px;
           text-decoration: none;
           display: flex;
@@ -112,25 +119,11 @@ export default function Navbar() {
         }
 
         .header-contact span {
-          color: var(--copper);
+          color: var(--copper, #f47b20);
           margin-left: 5px;
         }
 
-        /* --- TABLET / SMALL LAPTOP (Slight scaling to prevent overlap) --- */
-        @media (max-width: 1300px) {
-          .main-nav {
-            gap: 20px;
-          }
-          .brand-logo {
-            width: 140px;
-            height: 65px;
-          }
-          .main-nav a, .header-contact {
-            font-size: 10px;
-          }
-        }
-
-        /* --- MOBILE & TABLET STYLES (Activates below 1150px) --- */
+        /* --- MOBILE STYLES --- */
         @media (max-width: 1150px) {
           .site-header {
             min-height: 80px;
@@ -142,7 +135,6 @@ export default function Navbar() {
             height: 55px;
           }
 
-          /* Hamburger Button */
           .menu-toggle {
             display: flex;
             flex-direction: column;
@@ -153,13 +145,13 @@ export default function Navbar() {
             border: none;
             padding: 0;
             cursor: pointer;
-            z-index: 100;
+            z-index: 10000; /* Keeps the X above the dropdown */
           }
 
           .menu-toggle .bar {
             width: 100%;
             height: 2px;
-            background-color: var(--charcoal);
+            background-color: var(--charcoal, #111);
             transition: transform 0.3s ease, opacity 0.3s ease;
           }
 
@@ -173,7 +165,6 @@ export default function Navbar() {
             transform: translateY(-9px) rotate(-45deg);
           }
 
-          /* Mobile Dropdown */
           .mobile-nav-wrapper {
             position: absolute;
             top: 100%;
@@ -190,7 +181,7 @@ export default function Navbar() {
             visibility: hidden;
             transform: translateY(-8px);
             transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-            z-index: 90;
+            z-index: 9998;
           }
 
           .mobile-nav-wrapper.open {
@@ -199,10 +190,7 @@ export default function Navbar() {
             transform: translateY(0);
           }
 
-          /* Reset the centered absolute positioning for mobile */
           .main-nav {
-            position: static; 
-            transform: none;
             flex-direction: column;
             align-items: flex-start;
             width: 100%;
@@ -214,6 +202,7 @@ export default function Navbar() {
             padding: 14px 0;
             width: 100%;
             border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            color: #111; /* Force dark text on mobile menu */
           }
 
           .main-nav a.active::after {
@@ -222,17 +211,18 @@ export default function Navbar() {
 
           .header-contact {
             border-left: none;
-            border-top: 1px solid var(--copper);
+            border-top: 1px solid var(--copper, #f47b20);
             padding: 16px 0 0;
             width: 100%;
             font-size: 12px;
             justify-content: flex-start;
+            color: #111; /* Force dark text on mobile menu */
           }
         }
       `}</style>
 
-      <header className="site-header transparent-header">
-        {/* Logo (Left) */}
+      {/* Add 'mobile-open' class if isOpen is true */}
+      <header className={`site-header transparent-header ${isOpen ? "mobile-open" : ""}`}>
         <Link className="brand" href="/" aria-label="AeroMed home">
           <Image
             src="/logo1.png"
@@ -244,10 +234,8 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop View */}
         {!isMobile && (
-          <>
-            {/* Nav Links (Center) */}
+          <div className="desktop-nav-group">
             <nav className="main-nav" aria-label="Main navigation">
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href}>
@@ -255,14 +243,12 @@ export default function Navbar() {
                 </Link>
               ))}
             </nav>
-            {/* Contact Button (Right) */}
             <Link className="header-contact" href="/partners">
               Partner With Us <span>↗</span>
             </Link>
-          </>
+          </div>
         )}
 
-        {/* Mobile View */}
         {isMobile && (
           <>
             <button
