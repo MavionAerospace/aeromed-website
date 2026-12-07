@@ -511,7 +511,7 @@ ${form.fullName}`;
 
           <div className="cta-brand-banner">
             <div className="cta-brand-logo">
-              <img src="/aerologo.png" alt="AeroMed by Mavion Aerospace" />
+              <img src="/logo.png" alt="AeroMed by Mavion Aerospace" />
             </div>
 
             <div className="cta-brand-divider"></div>
