@@ -125,7 +125,7 @@
   max-width: 480px;
 }
 
-/* --- COVERFLOW 3D CAROUSEL --- */
+/* --- DESKTOP 3D COVERFLOW --- */
 .network-hero-carousel-container {
   width: 100%;
   height: 750px;
@@ -200,6 +200,52 @@
   line-height: 1.3;
   letter-spacing: -0.01em;
   margin: 0;
+}
+
+/* =========================================
+   MOBILE CARD CAROUSEL
+========================================= */
+.network-hero-mobile-cards-wrapper {
+  display: none; /* Hidden on desktop */
+  width: 100%;
+  overflow: hidden; /* Prevents the whole page from horizontal scrolling */
+}
+
+.network-hero-mobile-cards {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 32px 0 24px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  
+  /* CRITICAL FIXES FOR SHAKING: */
+  scroll-behavior: auto !important; /* Override Next.js global smooth scroll */
+  scroll-snap-type: none !important; /* Remove snapping which fights the loop */
+  will-change: scroll-position; /* Hints browser to optimize */
+}
+
+.network-hero-mobile-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-card {
+  width: 260px; 
+  min-width: 260px;
+  height: 340px;
+  flex-shrink: 0;
+}
+
+.mobile-card .coverflow-card-inner {
+  border-radius: 20px;
+}
+
+.mobile-card .coverflow-card-content h3 {
+  font-size: 17px;
+}
+
+.mobile-card .coverflow-card-id {
+  font-size: 16px;
 }
 
 /* =========================================
@@ -548,8 +594,18 @@
   .network-hero-copy { margin: 0 auto; }
   .network-hero-copy .solutions-eyebrow { justify-content: center; }
 
-  .network-hero-carousel-container { height: 450px; }
-  .network-coverflow-wheel { transform: scale(0.85); }
+  /* Hide desktop 3D carousel */
+  .desktop-only-carousel { display: none; }
+
+  /* Show mobile carousel wrapper */
+  .network-hero-mobile-cards-wrapper {
+    display: block;
+    margin-top: 32px;
+  }
+
+  .network-hero { padding: 48px 0 64px; }
+  .network-hero-copy h1 { font-size: clamp(40px, 9vw, 56px); }
+  .network-hero-desc { font-size: 15px; margin: 0 auto 28px; }
 }
 
 @media (max-width: 768px) {
@@ -570,14 +626,16 @@
     padding: 40px 24px;
   }
 
-  .network-hero-carousel-container { height: 350px; }
-  .network-coverflow-wheel { transform: scale(0.65); }
-
   .map-legend { position: relative; bottom: 0; right: 0; margin: 16px; }
   .map-disclaimer { position: relative; bottom: 0; left: 0; margin: 0 16px 16px 16px; }
 
-  .network-hero { padding-top: 64px; padding-bottom: 64px; }
+  .network-hero { padding-top: 40px; padding-bottom: 56px; }
   .network-map-section { padding-top: 64px; padding-bottom: 64px; }
   .network-cta-banner { padding-top: 64px; padding-bottom: 64px; }
   .benefits-content { padding: 64px 24px; }
+}
+
+@media (max-width: 480px) {
+  .network-hero-copy h1 { font-size: 36px; line-height: 1.1; }
+  .mobile-card { width: 230px; min-width: 230px; height: 300px; }
 }
