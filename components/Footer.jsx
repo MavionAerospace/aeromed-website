@@ -73,14 +73,7 @@ export default function Footer() {
           Copyright © Mavion Aerospace 2026. All rights reserved
         </p>
 
-        <div className="footer-legal-links">
-          {legalLinks.map((link, index) => (
-            <span key={link.label}>
-              <Link href={link.href}>{link.label}</Link>
-              {index !== legalLinks.length - 1 && <span className="legal-divider">|</span>}
-            </span>
-          ))}
-        </div>
+       
       </div>
     </footer>
   );
