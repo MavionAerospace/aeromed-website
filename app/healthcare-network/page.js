@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import "./network.css";
@@ -18,6 +18,88 @@ export default function NetworkPage() {
   const [isHovered, setIsHovered] = useState(false);
   const totalItems = networkCards.length;
   const angle = 360 / totalItems;
+
+  // --- MOBILE AUTO-SCROLL REFS ---
+  const mobileCarouselRef = useRef(null);
+  const animationFrameId = useRef(null);
+  const isUserInteracting = useRef(false);
+  const lastScrollLeft = useRef(0);
+
+  useEffect(() => {
+    const carousel = mobileCarouselRef.current;
+    if (!carousel) return;
+
+    const scrollSpeed = 0.8; // Adjust for faster/slower movement
+
+    const autoScroll = () => {
+      if (!carousel || isUserInteracting.current) {
+        animationFrameId.current = requestAnimationFrame(autoScroll);
+        return;
+      }
+
+      // If we reached the end, loop back seamlessly
+      if (
+        carousel.scrollLeft + carousel.clientWidth >=
+        carousel.scrollWidth - 2
+      ) {
+        carousel.scrollTo({ left: 0, behavior: "instant" });
+        lastScrollLeft.current = 0;
+      } else {
+        carousel.scrollLeft += scrollSpeed;
+      }
+
+      // Detect if scroll actually happened (prevents infinite shaking if blocked)
+      if (Math.abs(carousel.scrollLeft - lastScrollLeft.current) < 0.1) {
+        // If it's stuck, stop trying to auto-scroll to avoid shaking
+        isUserInteracting.current = true;
+      } else {
+        lastScrollLeft.current = carousel.scrollLeft;
+      }
+
+      animationFrameId.current = requestAnimationFrame(autoScroll);
+    };
+
+    const handleInteractionStart = () => {
+      isUserInteracting.current = true;
+    };
+
+    const handleInteractionEnd = () => {
+      // Resume auto-scroll after 1.5s of no interaction
+      setTimeout(() => {
+        isUserInteracting.current = false;
+      }, 1500);
+    };
+
+    // Start the loop
+    animationFrameId.current = requestAnimationFrame(autoScroll);
+
+    // Add event listeners for user interaction
+    carousel.addEventListener("touchstart", handleInteractionStart, {
+      passive: true,
+    });
+    carousel.addEventListener("touchend", handleInteractionEnd, {
+      passive: true,
+    });
+    carousel.addEventListener("mousedown", handleInteractionStart);
+    carousel.addEventListener("mouseup", handleInteractionEnd);
+    carousel.addEventListener("mouseleave", handleInteractionEnd);
+    carousel.addEventListener("wheel", handleInteractionStart, {
+      passive: true,
+    });
+    carousel.addEventListener("wheel", handleInteractionEnd, { passive: true });
+
+    return () => {
+      if (animationFrameId.current)
+        cancelAnimationFrame(animationFrameId.current);
+      carousel.removeEventListener("touchstart", handleInteractionStart);
+      carousel.removeEventListener("touchend", handleInteractionEnd);
+      carousel.removeEventListener("mousedown", handleInteractionStart);
+      carousel.removeEventListener("mouseup", handleInteractionEnd);
+      carousel.removeEventListener("mouseleave", handleInteractionEnd);
+      carousel.removeEventListener("wheel", handleInteractionStart);
+      carousel.removeEventListener("wheel", handleInteractionEnd);
+    };
+  }, []);
 
   return (
     <main className="network-page">
@@ -45,8 +127,9 @@ export default function NetworkPage() {
             </a>
           </div>
 
+          {/* Desktop: 3D coverflow wheel */}
           <div
-            className="network-hero-carousel-container"
+            className="network-hero-carousel-container desktop-only-carousel"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
@@ -82,6 +165,23 @@ export default function NetworkPage() {
                 );
               })}
             </motion.div>
+          </div>
+
+          {/* Mobile: auto-scrolling swipe carousel */}
+          <div className="network-hero-mobile-cards-wrapper">
+            <div className="network-hero-mobile-cards" ref={mobileCarouselRef}>
+              {networkCards.map((card, index) => (
+                <div className="mobile-card" key={index}>
+                  <div className="coverflow-card-inner">
+                    <img src={card.img} alt={card.title} />
+                    <div className="coverflow-card-content">
+                      <span className="coverflow-card-id">{card.id}.</span>
+                      <h3>{card.title}</h3>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
