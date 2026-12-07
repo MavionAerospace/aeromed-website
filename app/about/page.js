@@ -31,7 +31,7 @@ export default function AboutPage() {
 
           <div className="about-hero-logo-container">
             <img
-              src="/aerologo1.png"
+              src="/aerologo2.png"
               alt="AeroMed Logo"
               className="floating-logo"
             />
