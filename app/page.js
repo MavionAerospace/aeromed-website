@@ -31,12 +31,7 @@ export default function Home() {
               </a>
             </div>
 
-            <p className="concept-note">
-              <span />
-              Concept Stage
-              <span className="note-dot">·</span>
-              Not an Operational Service
-            </p>
+          
           </div>
         </div>
 
